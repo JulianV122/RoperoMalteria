@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Paleta institucional I.E. Maltería
+   - Verde:  derivado del verde de la bandera y el escudo
+   - Azul:   derivado del azul de la bandera y el cielo del escudo
+--------------------------------------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafaf9;
+  --surface: #ffffff;
+  --foreground: #0c1820;
+  --muted: #f1f4f3;
+  --muted-foreground: #5b6b6b;
+  --border: #e3e7e6;
+
+  --brand-green: #1f8a4d;
+  --brand-green-dark: #146634;
+  --brand-blue: #1e5a8a;
+  --brand-blue-dark: #143f63;
+  --brand-cream: #f5f1e6;
+
+  --accent: var(--brand-green);
+  --accent-foreground: #ffffff;
+  --danger: #b42318;
+  --danger-foreground: #ffffff;
+
+  --ring: rgba(31, 138, 77, 0.4);
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-dark: var(--brand-green-dark);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-dark: var(--brand-blue-dark);
+  --color-brand-cream: var(--brand-cream);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans-stack);
+  --radius: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    --font-sans-stack: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      Roboto, Helvetica, Arial, sans-serif;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans-stack);
+    -webkit-font-smoothing: antialiased;
+  }
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
+  ::selection {
+    background: var(--brand-green);
+    color: #fff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .container-app {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2;
+  }
 }

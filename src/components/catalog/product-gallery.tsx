@@ -17,7 +17,7 @@ export function ProductGallery({
 
   if (paths.length === 0) {
     return (
-      <div className="aspect-square w-full grid place-items-center rounded-[var(--radius)] border border-[color:var(--border)] bg-muted text-[color:var(--muted-foreground)]">
+      <div className="grid aspect-[3/4] w-full place-items-center rounded-[var(--radius)] border border-[color:var(--border)] bg-muted text-[color:var(--muted-foreground)]">
         <ImageOff className="size-10" />
       </div>
     );
@@ -25,12 +25,13 @@ export function ProductGallery({
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[var(--radius)] border border-[color:var(--border)] bg-surface">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius)] border border-[color:var(--border)] bg-surface shadow-sm">
         <Image
           key={paths[active]}
           src={publicImageUrl(paths[active])}
           alt={alt}
           fill
+          unoptimized
           sizes="(max-width: 768px) 100vw, 50vw"
           priority
           className="object-cover"
@@ -45,7 +46,7 @@ export function ProductGallery({
               onClick={() => setActive(i)}
               aria-label={`Ver foto ${i + 1}`}
               className={cn(
-                "relative size-16 shrink-0 overflow-hidden rounded-md border bg-surface focus-ring",
+                "relative size-16 shrink-0 overflow-hidden rounded-[var(--radius)] border bg-surface focus-ring",
                 i === active
                   ? "border-[color:var(--brand-green)] ring-2 ring-[color:var(--ring)]"
                   : "border-[color:var(--border)] opacity-80 hover:opacity-100",
@@ -55,6 +56,7 @@ export function ProductGallery({
                 src={publicImageUrl(path)}
                 alt=""
                 fill
+                unoptimized
                 sizes="64px"
                 className="object-cover"
               />

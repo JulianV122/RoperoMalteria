@@ -44,14 +44,14 @@ export function CatalogControls({ subcategories }: Props) {
   }, [query]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[color:var(--muted-foreground)]" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[color:var(--muted-foreground)]" />
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar prendas por nombre…"
-          className="pl-9 pr-9"
+          placeholder="Buscar prendas por nombre..."
+          className="h-12 rounded-[var(--radius)] border-foreground/15 bg-white pl-10 pr-9 text-base shadow-sm"
           aria-label="Buscar prendas"
         />
         {query && (
@@ -71,10 +71,10 @@ export function CatalogControls({ subcategories }: Props) {
           type="button"
           onClick={() => updateParam("sub", null)}
           className={cn(
-            "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors focus-ring",
+            "rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors focus-ring",
             !subSlug
-              ? "bg-foreground text-background border-foreground"
-              : "border-[color:var(--border)] bg-surface text-[color:var(--muted-foreground)] hover:text-foreground",
+              ? "border-foreground bg-foreground text-background"
+              : "border-[color:var(--border)] bg-white text-[color:var(--muted-foreground)] hover:text-foreground",
           )}
         >
           Todas
@@ -87,10 +87,10 @@ export function CatalogControls({ subcategories }: Props) {
               type="button"
               onClick={() => updateParam("sub", isActive ? null : sub.slug)}
               className={cn(
-                "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors focus-ring",
+                "rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors focus-ring",
                 isActive
-                  ? "bg-foreground text-background border-foreground"
-                  : "border-[color:var(--border)] bg-surface text-[color:var(--muted-foreground)] hover:text-foreground",
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-[color:var(--border)] bg-white text-[color:var(--muted-foreground)] hover:text-foreground",
               )}
             >
               {sub.name}

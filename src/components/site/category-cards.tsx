@@ -1,68 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Users, User, Baby } from "lucide-react";
+import { ArrowRight, Baby, Shirt, Users } from "lucide-react";
+import { CATEGORY_NAV } from "@/lib/catalog";
 
-const CATEGORIES: Array<{
-  id: string;
-  name: string;
-  description: string;
-  Icon: typeof Users;
-  accent: string;
-}> = [
-  {
-    id: "mujeres",
-    name: "Mujeres",
-    description: "Blusas, vestidos, faldas, blazers y más.",
-    Icon: User,
-    accent: "from-[color:var(--brand-green)]/15 to-[color:var(--brand-green)]/5",
-  },
-  {
-    id: "hombres",
-    name: "Hombres",
-    description: "Camisas, pantalones, chaquetas, sombreros.",
-    Icon: Users,
-    accent: "from-[color:var(--brand-blue)]/15 to-[color:var(--brand-blue)]/5",
-  },
-  {
-    id: "ninos",
-    name: "Niños",
-    description: "Prendas infantiles para todas las edades.",
-    Icon: Baby,
-    accent: "from-amber-100 to-amber-50",
-  },
-];
+const ICONS = {
+  mujeres: Shirt,
+  hombres: Users,
+  ninos: Baby,
+};
 
 export function CategoryCards() {
   return (
-    <section id="categorias" className="container-app py-16">
-      <div className="flex items-end justify-between gap-4 mb-8">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wider text-[color:var(--brand-green-dark)]">
-            Catálogo
-          </p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
-            Tres espacios para encontrar lo que buscas
-          </h2>
-        </div>
-      </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        {CATEGORIES.map(({ id, name, description, Icon, accent }) => (
-          <Link
-            key={id}
-            href={`/categoria/${id}`}
-            className={`group relative overflow-hidden rounded-[var(--radius)] border border-[color:var(--border)] bg-gradient-to-br ${accent} p-6 transition-shadow hover:shadow-md focus-ring`}
-          >
-            <div className="flex items-start justify-between">
-              <div className="grid size-11 place-items-center rounded-full bg-white shadow-sm">
-                <Icon className="size-5 text-foreground" />
-              </div>
-              <ArrowRight className="size-5 text-[color:var(--muted-foreground)] transition-transform group-hover:translate-x-1" />
-            </div>
-            <h3 className="mt-6 text-xl font-semibold tracking-tight">{name}</h3>
-            <p className="mt-1 text-sm text-[color:var(--muted-foreground)]">
-              {description}
+    <section id="categorias" className="border-b border-[color:var(--border)] bg-white">
+      <div className="container-app py-14">
+        <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--brand-gold)]">
+              Selecciones
             </p>
-          </Link>
-        ))}
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+              Explora el ropero por estilo y etapa
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-6 text-[color:var(--muted-foreground)]">
+            Una vitrina escolar clara y visual para encontrar prendas por
+            categoría, talla o tipo de uso.
+          </p>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-3">
+          {CATEGORY_NAV.map(({ id, label, href, description, image }) => {
+            const Icon = ICONS[id];
+            return (
+              <Link
+                key={id}
+                href={href}
+                className="group relative min-h-[390px] overflow-hidden rounded-[var(--radius)] bg-black text-white shadow-sm focus-ring"
+              >
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/78 via-black/20 to-transparent" />
+                <div className="absolute left-5 top-5 grid size-11 place-items-center rounded-full bg-white text-foreground">
+                  <Icon className="size-5" />
+                </div>
+                <div className="absolute inset-x-5 bottom-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/75">
+                    Categoría
+                  </p>
+                  <div className="mt-2 flex items-end justify-between gap-5">
+                    <div>
+                      <h3 className="text-3xl font-semibold tracking-tight">
+                        {label}
+                      </h3>
+                      <p className="mt-2 max-w-sm text-sm leading-6 text-white/78">
+                        {description}
+                      </p>
+                    </div>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/50 transition group-hover:bg-white group-hover:text-black">
+                      <ArrowRight className="size-5" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -48,21 +48,26 @@ export default async function HomePage() {
         <CategoryCards />
 
         {recent.length > 0 && (
-          <section className="container-app pb-16">
-            <div className="mb-6 flex items-end justify-between gap-4">
+          <section className="container-app py-16">
+            <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-[color:var(--brand-blue-dark)]">
-                  Recientes
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--brand-gold)]">
+                  Nuevos ingresos
                 </p>
-                <h2 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
                   Últimas prendas agregadas
                 </h2>
               </div>
-              <Button asChild variant="outline" size="sm">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-10 rounded-[var(--radius)] border-foreground/25 bg-white px-5 uppercase tracking-wide"
+              >
                 <Link href="/categoria/mujeres">Ver todo</Link>
               </Button>
             </div>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
               {recent.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

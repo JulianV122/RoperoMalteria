@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
@@ -5,6 +6,7 @@ import { CategoryTabs } from "@/components/catalog/category-tabs";
 import { CatalogControls } from "@/components/catalog/catalog-controls";
 import { ProductCard } from "@/components/catalog/product-card";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { CATEGORY_NAV } from "@/lib/catalog";
 import type { Category, ProductWithImages, Subcategory } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +44,7 @@ export default async function CategoryPage({
 
   if (categoryRes.error || !categoryRes.data) notFound();
   const category = categoryRes.data as Category;
+  const categoryNav = CATEGORY_NAV.find((item) => item.id === category.id);
   const subcategories = (subcategoriesRes.data ?? []) as Subcategory[];
 
   let productsQuery = supabase
@@ -75,32 +78,53 @@ export default async function CategoryPage({
     <>
       <SiteHeader />
       <main className="flex-1">
-        <section className="border-b border-[color:var(--border)] bg-surface">
-          <div className="container-app py-8">
-            <p className="text-xs font-medium uppercase tracking-wider text-[color:var(--muted-foreground)]">
+        <section className="relative overflow-hidden bg-black text-white">
+          <Image
+            src={categoryNav?.image ?? "/ropero-escolar-hero.png"}
+            alt=""
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover opacity-45"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15" />
+          <div className="container-app relative py-12 md:py-16">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/62">
               Catálogo
             </p>
-            <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-              Prendas para {category.name.toLowerCase()}
-            </h1>
-            <div className="mt-6">
-              <CategoryTabs active={category.id} />
+            <div className="mt-3 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <h1 className="editorial-title text-5xl font-semibold leading-none md:text-7xl">
+                  Prendas para {categoryLabel(category)}
+                </h1>
+                <p className="mt-5 max-w-2xl text-sm leading-6 text-white/76 md:text-base">
+                  Selecciona una subcategoría o busca por nombre para encontrar
+                  piezas disponibles del ropero escolar.
+                </p>
+              </div>
+              <div className="w-full max-w-xl">
+                <CategoryTabs active={category.id} />
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="container-app py-8">
+        <section className="container-app py-10 md:py-12">
           <CatalogControls subcategories={subcategories} />
 
-          <div className="mt-8">
+          <div className="mt-9">
             {products.length === 0 ? (
               <EmptyState query={q} sub={sub} />
             ) : (
               <>
-                <p className="text-xs text-[color:var(--muted-foreground)] mb-3">
-                  {products.length} {products.length === 1 ? "prenda" : "prendas"}
-                </p>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                <div className="mb-5 flex items-center justify-between gap-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--muted-foreground)]">
+                    {products.length}{" "}
+                    {products.length === 1 ? "prenda" : "prendas"} disponibles
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
                   {products.map((p) => (
                     <ProductCard key={p.id} product={p} />
                   ))}
@@ -115,11 +139,16 @@ export default async function CategoryPage({
   );
 }
 
+function categoryLabel(category: Category) {
+  if (category.id === "ninos") return "niños";
+  return category.name.toLowerCase();
+}
+
 function EmptyState({ query, sub }: { query?: string; sub?: string }) {
   return (
-    <div className="rounded-[var(--radius)] border border-dashed border-[color:var(--border)] bg-surface px-6 py-16 text-center">
-      <p className="text-sm font-medium">No encontramos prendas todavía</p>
-      <p className="mt-1 text-sm text-[color:var(--muted-foreground)]">
+    <div className="border border-dashed border-[color:var(--border)] bg-white px-6 py-16 text-center shadow-sm">
+      <p className="text-base font-semibold">No encontramos prendas todavía</p>
+      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[color:var(--muted-foreground)]">
         {query
           ? `Sin resultados para "${query}".`
           : sub

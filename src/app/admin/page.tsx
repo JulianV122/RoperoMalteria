@@ -24,7 +24,7 @@ export default async function AdminHome() {
     ]);
 
   return (
-    <div className="container-app py-8 max-w-5xl">
+    <div className="container-app max-w-5xl py-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Inicio</h1>
@@ -62,7 +62,7 @@ export default async function AdminHome() {
           <QuickLink
             href="/admin/productos/nuevo"
             title="Agregar prenda"
-            description="Subir fotos y publicar una nueva donación."
+            description="Subir fotos y publicar una nueva prenda."
           />
         </div>
       </div>
@@ -82,7 +82,7 @@ function Stat({
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between p-4 pb-2">
-        <CardTitle className="text-sm text-[color:var(--muted-foreground)] font-medium">
+        <CardTitle className="text-sm font-medium text-[color:var(--muted-foreground)]">
           {label}
         </CardTitle>
         <Icon className="size-4 text-[color:var(--muted-foreground)]" />

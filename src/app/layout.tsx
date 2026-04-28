@@ -3,9 +3,9 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
-  title: "Ropero de Corazones — I.E. Maltería",
+  title: "Ropero de Corazones - I.E. Maltería",
   description:
-    "Catálogo del Ropero de Corazones de la Institución Educativa Maltería. Prendas para mujeres, hombres y niños donadas para la comunidad escolar.",
+    "Catálogo del Ropero de Corazones de la Institución Educativa Maltería. Prendas para mujeres, hombres y niños organizadas para la comunidad escolar.",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         {children}
         <Toaster />
       </body>

@@ -11,7 +11,7 @@ export function CategoryTabs({ active }: { active: string }) {
   return (
     <nav
       aria-label="Categorías principales"
-      className="flex flex-wrap gap-1 rounded-[var(--radius)] border border-[color:var(--border)] bg-muted p-1"
+      className="flex flex-wrap gap-1 border border-[color:var(--border)] bg-white p-1 shadow-sm"
     >
       {TABS.map((tab) => {
         const isActive = tab.id === active;
@@ -20,10 +20,10 @@ export function CategoryTabs({ active }: { active: string }) {
             key={tab.id}
             href={`/categoria/${tab.id}`}
             className={cn(
-              "flex-1 min-w-[110px] rounded-[calc(var(--radius)-4px)] px-4 py-2 text-center text-sm font-medium transition-colors focus-ring",
+              "min-w-[120px] flex-1 rounded-[calc(var(--radius)-2px)] px-4 py-2.5 text-center text-sm font-semibold uppercase tracking-wide transition-colors focus-ring",
               isActive
-                ? "bg-surface text-foreground shadow-sm"
-                : "text-[color:var(--muted-foreground)] hover:text-foreground",
+                ? "bg-foreground text-background shadow-sm"
+                : "text-[color:var(--muted-foreground)] hover:bg-muted hover:text-foreground",
             )}
           >
             {tab.name}
